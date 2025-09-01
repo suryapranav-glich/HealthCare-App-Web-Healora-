@@ -1,0 +1,91 @@
+plugins {
+id "com.android.application"
+id "kotlin-android"
+// Remove the old flutter plugin line and add this:
+id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+localPropertiesFile.withReader('UTF-8') { reader ->
+    localProperties.load(reader)
+}
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+flutterVersionName = '1.0'
+}
+
+android {
+namespace "com.example.app"
+compileSdk 35
+
+compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+    coreLibraryDesugaringEnabled true
+}
+lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+kotlinOptions {
+    jvmTarget = '17'
+}
+
+sourceSets {
+    main.java.srcDirs += 'src/main/kotlin'
+}
+
+defaultConfig {
+    applicationId "com.example.app"
+    minSdkVersion 21
+    targetSdkVersion 35
+    versionCode flutterVersionCode.toInteger()
+    versionName flutterVersionName
+    multiDexEnabled true
+}
+
+
+
+packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+    }
+buildTypes {
+    release {
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+}
+}
+flutter {
+source '../..'
+}
+
+dependencies {
+coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+implementation('com.google.api-client:google-api-client:1.34.0') {
+    exclude group: 'org.apache.httpcomponents', module: 'httpclient'
+    exclude group: 'commons-logging', module: 'commons-logging'
+}
+    implementation 'joda-time:joda-time:2.12.5'
+    implementation 'com.google.errorprone:error_prone_annotations:2.11.0'
+    implementation 'javax.annotation:javax.annotation-api:1.3.2'
+    implementation 'com.google.code.findbugs:jsr305:3.0.2'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+
+}
